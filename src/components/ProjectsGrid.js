@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaExternalLinkAlt, FaGithub, FaNewspaper } from 'react-icons/fa';
 import { projects } from '../content/data';
 
-const categories = ['All', 'ML', 'Full-stack', 'Mobile', 'Research'];
+const categories = ['All', 'ML', 'Full-stack', 'Mobile'];
 
 const ProjectsGrid = ({ onProjectClick }) => {
   const [activeFilter, setActiveFilter] = useState('All');
