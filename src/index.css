@@ -1,17 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-page text-gray-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-accent-purple/30 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-blue;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent;
+  }
+
+  .card {
+    @apply bg-card border border-card-border rounded-card shadow-card transition-all duration-300;
+  }
+
+  .card:hover {
+    @apply bg-card-hover shadow-card-hover border-accent-blue/30;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg bg-accent-blue text-white font-medium transition-all duration-200;
+    @apply hover:bg-blue-600 hover:shadow-glow-blue;
+    @apply focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg bg-card border border-card-border text-white font-medium transition-all duration-200;
+    @apply hover:bg-card-hover hover:border-accent-purple/50;
+    @apply focus-visible:ring-2 focus-visible:ring-accent-purple focus-visible:ring-offset-2 focus-visible:ring-offset-page;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg text-gray-300 font-medium transition-all duration-200;
+    @apply hover:bg-card hover:text-white;
+  }
+
+  .chip {
+    @apply px-3 py-1 rounded-full text-caption bg-card border border-card-border text-gray-300;
+    @apply transition-colors duration-200;
+  }
+
+  .chip-active {
+    @apply bg-accent-blue/20 border-accent-blue/50 text-accent-blue;
+  }
+
+  .section-container {
+    @apply max-w-container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-section lg:py-section-lg;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-lg text-gray-400 font-medium transition-all duration-200;
+    @apply hover:text-white hover:bg-card;
+  }
+
+  .nav-link-active {
+    @apply text-white bg-card;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
