@@ -1,5 +1,46 @@
 export const projects = [
     {
+    "id": "ticker",
+    "title": "Ticker",
+    "slug": "ticker",
+    "tagline": "AI-assisted stock ticker extraction and sentiment labeling from Reddit posts, delivered in a mobile feed.",
+    "featured": false,
+    "category": ["Mobile", "ML", "Full-stack"],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "Hugging Face Transformers (FinBERT embeddings)",
+      "OpenAI API",
+      "scikit-learn (joblib)",
+      "Supabase (Postgres + API)",
+      "React Native",
+      "Expo Router",
+      "TypeScript"
+    ],
+    "links": {
+      "demo": null,
+      "code": "https://github.com/chrisdten3/ticker",
+      "caseStudy": null
+    },
+    "problem": "Stock-related discussion on Reddit is high-signal but noisy—it's hard to quickly identify which tickers are being discussed and whether the overall tone implies bullish or bearish sentiment without manually reading dozens of posts.",
+    "approach": [
+      "Built a Python ingestion pipeline that scrapes recent posts from the r/stocks subreddit (hot feed, limited to today/yesterday)",
+      "Used the OpenAI API to extract referenced stock tickers from each post’s text (skipping posts with no tickers)",
+      "Generated dense text embeddings using FinBERT (yiyanghkust/finbert-tone) via Hugging Face Transformers + PyTorch",
+      "Loaded a pre-trained logistic regression model (lr_model.pkl) to classify each post’s signal into a label (e.g., up/down/neutral) from embeddings",
+      "Persisted labeled predictions into Supabase via upsert (deduping by URL) for easy querying from clients",
+      "Exposed the pipeline through a FastAPI endpoint (GET /get_labels) and built a React Native (Expo) mobile feed that filters predictions by date and links out to the original post"
+    ],
+    "impact": [
+      "Turns unstructured Reddit discussion into a searchable, date-filterable stream of ticker-tagged items",
+      "Reduces manual scanning by surfacing extracted tickers alongside a simple up/down/neutral label",
+      "Creates a reusable data layer (Supabase) that can power multiple clients and future analytics (watchlists, ranking, alerts)"
+    ],
+    image: "ticker.png",
+    screenshots: ["ticker.png"],
+  }, 
+    {
     id: "tally",
     title: "Tally",
     slug: "tally",
@@ -152,7 +193,7 @@ export const projects = [
     slug: "movie-recommender",
     tagline: "ML-powered movie recommendations using Word2Vec",
     featured: false,
-    category: ["ML", "Research"],
+    category: ["ML"],
     stack: ["Python", "Word2Vec", "Gensim", "Streamlit"],
     links: {
       demo: "https://chrisdten3-springcapstonefrontend-frontend-063sr5.streamlit.app/",

@@ -40,22 +40,6 @@ const Footer = () => {
           viewport={{ once: true }}
           className="flex flex-wrap justify-center gap-4 mb-10"
         >
-          <button
-            onClick={copyEmail}
-            className="btn-secondary flex items-center gap-2"
-          >
-            {copied ? (
-              <>
-                <FaCheck className="text-green-400" />
-                Copied!
-              </>
-            ) : (
-              <>
-                <FaCopy />
-                {contact.email}
-              </>
-            )}
-          </button>
           <a
             href={contact.linkedin}
             target="_blank"

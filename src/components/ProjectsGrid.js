@@ -9,8 +9,11 @@ const ProjectsGrid = ({ onProjectClick }) => {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === 'All') return projects;
-    return projects.filter((p) => p.category.includes(activeFilter));
+    const filtered = activeFilter === 'All' 
+      ? projects 
+      : projects.filter((p) => p.category.includes(activeFilter));
+    
+    return filtered.sort((a, b) => a.id.localeCompare(b.id));
   }, [activeFilter]);
 
   return (
