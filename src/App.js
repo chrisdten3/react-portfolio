@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import Featured from './components/Featured';
@@ -37,6 +38,7 @@ const App = () => {
         onClose={handleCloseModal}
         onNavigate={handleNavigateProject}
       />
+      <Analytics />
     </div>
   );
 };
