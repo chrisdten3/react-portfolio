@@ -35,7 +35,7 @@ const Hero = () => {
               transition={{ delay: 0.3 }}
               className="text-2xl md:text-3xl text-gray-400 mb-8"
             >
-              My name is Christopher Tengey, and I am a junior at Georgetown University studying Computer Science and Mathematics. I am passionate about software development, data science, and machine learning.
+              My name is Christopher Tengey, and I am a senior at Georgetown University studying Computer Science and Mathematics. I am passionate about software development, data science, and machine learning.
             </motion.p>
             <motion.div 
               className="flex justify-start space-x-6"

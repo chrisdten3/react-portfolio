@@ -364,5 +364,5 @@ export const contact = {
   email: "cdt50@georgetown.edu",
   linkedin: "https://www.linkedin.com/in/christopher-tengey-12555b24a/",
   github: "https://github.com/chrisdten3",
-  resume: "/ChristopherTengeySummer24.pdf",
+  resume: "/ChristopherTengey_Winter_25_Resume.pdf",
 };

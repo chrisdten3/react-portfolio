@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaLinkedin, FaGithub, FaBars, FaTimes } from 'react-icons/fa';
+import { HiOutlineDocumentText, HiOutlineEnvelope } from 'react-icons/hi2';
 import { Link } from 'react-scroll';
 import { contact } from '../content/data';
 
@@ -92,12 +93,19 @@ const Navigation = () => {
                 href={contact.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary text-sm"
+                className="p-2 text-gray-300 hover:text-indigo-400 transition-colors"
+                aria-label="Open resume"
+                title="Resume"
               >
-                Resume
+                <HiOutlineDocumentText className="text-2xl" aria-hidden="true" focusable="false" />
               </a>
-              <a href={`mailto:${contact.email}`} className="btn-primary text-sm">
-                Contact
+              <a
+                href={`mailto:${contact.email}`}
+                className="p-2 text-indigo-400 hover:text-indigo-300 transition-colors"
+                aria-label="Email me"
+                title="Contact"
+              >
+                <HiOutlineEnvelope className="text-2xl" aria-hidden="true" focusable="false" />
               </a>
             </div>
 
@@ -163,15 +171,19 @@ const Navigation = () => {
                     href={contact.resume}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full text-center block"
+                    className="w-full flex items-center justify-center gap-2 p-2 text-gray-300 hover:text-indigo-400 transition-colors"
+                    aria-label="Open resume"
                   >
-                    Resume
+                    <HiOutlineDocumentText className="text-2xl" aria-hidden="true" focusable="false" />
+                    <span className="sr-only">Resume</span>
                   </a>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="btn-primary w-full text-center block"
+                    className="w-full flex items-center justify-center gap-2 p-2 text-indigo-400 hover:text-indigo-300 transition-colors"
+                    aria-label="Email me"
                   >
-                    Contact
+                    <HiOutlineEnvelope className="text-2xl" aria-hidden="true" focusable="false" />
+                    <span className="sr-only">Contact</span>
                   </a>
                 </div>
               </div>
